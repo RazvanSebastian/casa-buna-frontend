@@ -1,10 +1,10 @@
-import { UserDetailsMode } from './user.model';
+import { UserDetailsModel } from './user.model';
 
 export interface VolunteerRequestWithUserResponse extends VolunteerRequestModel {
   id: number;
   status: VolunteerRequestStatus;
-  requestor: UserDetailsMode;
-  approver: UserDetailsMode;
+  requestor: UserDetailsModel;
+  approver: UserDetailsModel;
 }
 
 export interface VolunteerRequestModel extends VolunteerRequest {

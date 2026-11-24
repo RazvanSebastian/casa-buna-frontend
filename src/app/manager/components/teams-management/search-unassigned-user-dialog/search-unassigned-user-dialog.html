@@ -1,0 +1,62 @@
+<h2 mat-dialog-title>
+  @if (data.useTeamPool) {
+    Selecteaza un copil neasignat
+  } @else {
+    {{ data.role === 'ROLE_CHILD' ? 'Cauta un copil neasignat' : 'Cauta un voluntar neasignat' }}
+  }
+</h2>
+
+<mat-dialog-content class="pt-3">
+  @if (!data.useTeamPool) {
+    <form [formGroup]="form" (ngSubmit)="searchUsers()" class="d-flex align-items-start gap-2">
+      <mat-form-field appearance="outline" class="flex-grow-1">
+        <mat-label>Nume sau prenume</mat-label>
+        <input matInput formControlName="search" autocomplete="off" />
+      </mat-form-field>
+      <button mat-flat-button type="submit" [disabled]="searching()">
+        <mat-icon aria-hidden="true">search</mat-icon>
+        Cauta
+      </button>
+    </form>
+  }
+
+  @if (searching()) {
+    <p class="text-muted mb-0">Se cauta...</p>
+  } @else if (searched() && users().length === 0) {
+    <p class="text-muted mb-0">
+      {{ data.useTeamPool ? 'Nu exista copii neasignati in echipa.' : 'Nu au fost gasiti utilizatori neasignati.' }}
+    </p>
+  } @else if (searched()) {
+    <div class="d-flex flex-column gap-2">
+      @for (user of users(); track user.id) {
+        <button
+          mat-stroked-button
+          type="button"
+          class="d-flex justify-content-start"
+          (click)="selectUser(user)"
+        >
+          {{ user.firstName }} {{ user.lastName }}
+        </button>
+      }
+    </div>
+    @if (!data.useTeamPool) {
+      @if (searchResults(); as results) {
+        @if (results.page.totalPages > 1) {
+          <mat-paginator
+            [length]="results.page.totalElements"
+            [pageIndex]="results.page.number"
+            [pageSize]="results.page.size"
+            [pageSizeOptions]="[results.page.size]"
+            aria-label="Selecteaza pagina utilizatorilor"
+            (page)="onPageChange($event)"
+          >
+          </mat-paginator>
+        }
+      }
+    }
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close>Inchide</button>
+</mat-dialog-actions>

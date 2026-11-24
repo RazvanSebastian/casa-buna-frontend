@@ -21,6 +21,12 @@ export const routes: Routes = [
     data: { roles: [RoleName.ROLE_ADMIN] },
   },
   {
+    path: 'manager',
+    loadChildren: () => import('./manager/routes').then((m) => m.ROUTES),
+    canActivate: [canActivateByRoleGuard],
+    data: { roles: [RoleName.ROLE_MANAGER] }
+  },
+  {
     path: 'onboarding',
     loadChildren: () => import('./volunteer-request/routes').then((m) => m.ROUTES),
     canActivate: [canActivateOnboarding],

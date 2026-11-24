@@ -61,6 +61,20 @@ export class NavList {
         },
       ],
     },
+    {
+      name: 'Manager',
+      route: ['manager'],
+      icon: 'manager',
+      isVisible: this.isVisible([RoleName.ROLE_ADMIN, RoleName.ROLE_MANAGER]),
+      children: [
+        {
+          name: 'Echipe',
+          route: ['teams'],
+          icon: 'groups',
+          isVisible: true,
+        }
+      ]
+    }
   ];
 
   protected readonly visibleNavList = this.prepareNavListItems(this.NAV_LIST_TEMPLATE);

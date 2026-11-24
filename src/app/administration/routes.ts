@@ -1,13 +1,13 @@
 import { Routes } from '@angular/router';
 import { provideStates } from '@ngxs/store';
-import { DashboardComponent } from './component/dashboard/dashboard';
 import { UserAdministrationState } from './state/user-administration/user-administration.state';
 import { VolunteerRequestsAdministrationState } from './state/volunteer-requests-administration/volunteer-requests-administration.state';
+import { AdminDashboard } from './component/admin-dashboard/admin-dashboard';
 
 export const ROUTES: Routes = [
   {
     path: '',
-    component: DashboardComponent,
+    component: AdminDashboard,
     children: [
       {
         path: 'users',

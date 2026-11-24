@@ -1,0 +1,178 @@
+<h1> Gestionare echipe</h1>
+<mat-form-field appearance="outline">
+  <mat-label>Selecteaza echipa</mat-label>
+  <mat-select (selectionChange)="onTeamSelectionChange($event.value)">
+    @for (team of assignedTeams(); track team.id) {
+      <mat-option [value]="team.id">{{ team.name }}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>
+
+@if (teamStructure(); as structure) {
+  <div class="d-flex flex-column gap-3">
+    <section>
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <h2>Manageri</h2>
+          <p class="text-muted mb-0">Coordonatorii echipei</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        @for (manager of structure.managers; track manager.id) {
+          <div class="col-12 col-md-6 col-xl-4">
+            <mat-card appearance="outlined" class="h-100">
+              <mat-card-header>
+                <mat-icon mat-card-avatar aria-hidden="true">manage_accounts</mat-icon>
+                <mat-card-title> {{ manager.firstName }} {{ manager.lastName }} </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <p class="text-muted mb-0">Manager</p>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        } @empty {
+          <p class="text-muted mb-0">Nu sunt manageri asignati.</p>
+        }
+      </div>
+    </section>
+
+    <section>
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <h2>Voluntari</h2>
+          <p class="text-muted mb-0">Voluntari si copiii asignati</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        @for (volunteer of structure.volunteers; track volunteer.id) {
+          <div class="col-12 col-md-6 col-xl-4">
+            <mat-card appearance="outlined" class="h-100">
+              <mat-card-header>
+                <mat-icon mat-card-avatar aria-hidden="true">volunteer_activism</mat-icon>
+                <mat-card-title>
+                  {{ volunteer.firstName }} {{ volunteer.lastName }}
+                </mat-card-title>
+              </mat-card-header>
+
+              <mat-card-content>
+                <p class="text-muted mb-2">
+                  {{ volunteer.assignedChildren.length }}
+                  {{ volunteer.assignedChildren.length === 1 ? 'copil asignat' : 'copii asignati' }}
+                </p>
+                @if (volunteer.assignedChildren.length) {
+                  <mat-chip-set aria-label="Copii asignati">
+                    @for (child of volunteer.assignedChildren; track child.id) {
+                      <mat-chip>
+                        {{ child.firstName }} {{ child.lastName }}
+                        <button
+                          matChipRemove
+                          type="button"
+                          (click)="onRemoveChild(volunteer.id, child.id)"
+                          [attr.aria-label]="'Elimina ' + child.firstName + ' ' + child.lastName + ' din echipa'"
+                        >
+                          <mat-icon aria-hidden="true">close</mat-icon>
+                        </button>
+                      </mat-chip>
+                    }
+                  </mat-chip-set>
+                } @else {
+                  <p class="text-muted mb-0">Nu are copii asignati momentan.</p>
+                }
+              </mat-card-content>
+
+              <mat-card-actions class="d-flex flex-wrap gap-2">
+                <button mat-stroked-button type="button" (click)="onAssignChild(volunteer.id)">
+                  <mat-icon aria-hidden="true">person_add</mat-icon>
+                  Asigneaza copil
+                </button>
+                <button
+                  mat-stroked-button
+                  type="button"
+                  (click)="onRemoveVolunteer(volunteer.id)"
+                  [attr.aria-label]="'Elimina voluntarul ' + volunteer.firstName + ' ' + volunteer.lastName + ' din echipa'"
+                >
+                  <mat-icon aria-hidden="true">person_remove</mat-icon>
+                  Elimina voluntar
+                </button>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+        } @empty {
+          <p class="text-muted mb-0">Nu sunt voluntari asignati.</p>
+        }
+
+        <div class="col-12 col-md-6 col-xl-4">
+          <mat-card appearance="outlined" class="h-100">
+            <mat-card-content class="h-100 d-flex">
+              <button
+                mat-button
+                type="button"
+                (click)="onAddVolunteer()"
+                class="d-flex flex-column align-items-center justify-content-center gap-2 w-100 h-100"
+              >
+                <mat-icon aria-hidden="true">group_add</mat-icon>
+                <span>Adauga voluntar</span>
+              </button>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <h2>Copii neasignati</h2>
+          <p class="text-muted mb-0">Copii din echipa fara voluntari</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        @for (child of structure.unassignedChildren; track child.id) {
+          <div class="col-12 col-md-6 col-xl-4">
+            <mat-card appearance="outlined" class="h-100">
+              <mat-card-header>
+                <mat-icon mat-card-avatar aria-hidden="true">child_care</mat-icon>
+                <mat-card-title>{{ child.firstName }} {{ child.lastName }}</mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <p class="text-muted mb-0">Copil fara voluntar asignat</p>
+              </mat-card-content>
+              <mat-card-actions align="end">
+                <button
+                  mat-stroked-button
+                  type="button"
+                  (click)="onRemoveChildFromTeam(child.id)"
+                  [attr.aria-label]="'Elimina copilul ' + child.firstName + ' ' + child.lastName + ' din echipa'"
+                >
+                  <mat-icon aria-hidden="true">person_remove</mat-icon>
+                  Elimina din echipa
+                </button>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+        } @empty {
+          <p class="text-muted mb-0">Nu exista copii neasignati.</p>
+        }
+
+        <div class="col-12 col-md-6 col-xl-4">
+          <mat-card appearance="outlined" class="h-100">
+            <mat-card-content class="h-100 d-flex">
+              <button
+                mat-button
+                type="button"
+                (click)="onAddChild()"
+                class="d-flex flex-column align-items-center justify-content-center gap-2 w-100 h-100"
+              >
+                <mat-icon aria-hidden="true">child_care</mat-icon>
+                <span>Adauga copil</span>
+              </button>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </section>
+  </div>
+}

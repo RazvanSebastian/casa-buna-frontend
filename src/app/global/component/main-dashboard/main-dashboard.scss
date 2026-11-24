@@ -17,6 +17,11 @@ mat-drawer {
   border-radius: 0 !important;
 }
 
+.dashboard-content-card {
+  border-radius: 1rem;
+  background-color: #ffffff;
+}
+
 nav {
   background-color: var(--mat-sys-primary-container);
   color: var(--mat-sys-on-primary-container);

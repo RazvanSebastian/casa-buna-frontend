@@ -43,13 +43,13 @@ export class RequestTable implements OnInit {
 
   ngOnInit(): void {
     this.store.dispatch(
-      new VolunteerRequestsAdministrationStateAction.GetAll(1, VolunteerRequestStatus.PENDING),
+      new VolunteerRequestsAdministrationStateAction.GetAll(0, VolunteerRequestStatus.PENDING),
     );
   }
 
   protected onFiltersChange($event: FiltersChange) {
     this.store.dispatch(
-      new VolunteerRequestsAdministrationStateAction.GetAll(1, $event.status, $event.email),
+      new VolunteerRequestsAdministrationStateAction.GetAll(0, $event.status, $event.email),
     );
   }
 
@@ -79,8 +79,12 @@ export class RequestTable implements OnInit {
     this.store.dispatch(
       new VolunteerRequestsAdministrationStateAction.UpdateStatus(
         request.id,
-        VolunteerRequestStatus.APPROVED,
+        VolunteerRequestStatus.REJECTED,
       ),
     );
+  }
+
+  protected trackByFn(index: number, item: VolunteerRequestWithUserResponse): number | string {
+    return item.id;
   }
 }

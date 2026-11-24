@@ -2,7 +2,7 @@
 
 @if (requestPage(); as requestPage) {
   @if (displayedColumns(); as displayedColumns) {
-    <table mat-table [dataSource]="requestPage.content">
+    <table mat-table [dataSource]="requestPage.content" [trackBy]="trackByFn">
       <ng-container matColumnDef="firstName">
         <th mat-header-cell *matHeaderCellDef>Prenume</th>
         <td mat-cell *matCellDef="let element">{{ element.firstName }}</td>

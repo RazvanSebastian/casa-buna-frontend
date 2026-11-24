@@ -31,7 +31,7 @@ export class UserTable {
   protected readonly usersPage = this.store.selectSignal(UserAdministrationState.getUsersPage);
 
   ngOnInit(): void {
-    this.store.dispatch(new UserAdministrationStateAction.GetAllUsers(1));
+    this.store.dispatch(new UserAdministrationStateAction.GetAllUsers(0));
   }
 
   protected onPageChange(event: PageEvent) {
@@ -41,4 +41,8 @@ export class UserTable {
   protected openSetRolesDialog(element: UserModel) {
     this.dialog.open(DialogSetRolesComponent, { data: element });
   }
+
+  protected trackByFn(index: number, item: UserModel): number | string {
+  return item.email;
+}
 }
