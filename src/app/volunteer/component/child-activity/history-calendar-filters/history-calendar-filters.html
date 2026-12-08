@@ -1,0 +1,37 @@
+<div class="row g-3">
+  <div class="col-12 col-md-4">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Selecteaza copilul</mat-label>
+      <mat-select
+        [value]="selectedChildId"
+        (selectionChange)="onChildSelectionChange($event.value)"
+      >
+        @for (child of assignedChildren() ?? []; track child.id) {
+          <mat-option [value]="child.id">{{ child.firstName }} {{ child.lastName }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="col-12 col-md-4">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Selecteaza luna</mat-label>
+      <mat-select [value]="selectedMonth" (selectionChange)="onMonthSelectionChange($event.value)">
+        @for (month of months; track month.value) {
+          <mat-option [value]="month.value">{{ month.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="col-12 col-md-4">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Selecteaza anul</mat-label>
+      <mat-select [value]="selectedYear" (selectionChange)="onYearSelectionChange($event.value)">
+        @for (year of years; track year) {
+          <mat-option [value]="year">{{ year }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+</div>

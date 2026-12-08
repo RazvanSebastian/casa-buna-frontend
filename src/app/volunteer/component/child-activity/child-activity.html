@@ -1,1 +1,12 @@
-<p>child-activity works!</p>
+<div class="d-flex flex-column gap-4">
+  <h1>Istoric activitati copil</h1>
+
+  <app-history-calendar-filters
+    [assignedChildren]="assignedChildren()"
+    (filtersChange)="onFiltersChange($event)"
+  />
+
+  @if (childActivityHistory(); as history) {
+    <app-history-calendar [history]="history" [month]="selectedMonth" [year]="selectedYear" />
+  }
+</div>

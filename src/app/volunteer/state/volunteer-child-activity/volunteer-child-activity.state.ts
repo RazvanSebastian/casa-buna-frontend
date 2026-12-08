@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { Action, State, StateContext } from '@ngxs/store';
+import { Action, createSelector, State, StateContext } from '@ngxs/store';
 import { VolunteerChildActivityStateModel } from './volunteer-child-activity.model';
 import { VolunteerChildActivityActions } from './volunteer-child-activity.action';
 import { VolunteerChildActivityService } from '../../api/volunteer-child-activity.service';
@@ -20,6 +20,16 @@ const defaults: VolunteerChildActivityStateModel = {
 @Injectable()
 export class VolunteerChildActivityState {
   private readonly volunteerChildActivityService = inject(VolunteerChildActivityService);
+
+  static assignedChildren = createSelector(
+    [VolunteerChildActivityState],
+    (state: VolunteerChildActivityStateModel) => state.assignedChildren,
+  );
+
+  static childActivityHistory = createSelector(
+    [VolunteerChildActivityState],
+    (state: VolunteerChildActivityStateModel) => state.childActivityHistory,
+  );
 
   @Action(VolunteerChildActivityActions.GetAssignedChildren)
   getAssignedChildren(ctx: StateContext<VolunteerChildActivityStateModel>) {

@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { signal } from '@angular/core';
+import { Store } from '@ngxs/store';
 import { ChildActivity } from './child-activity';
 
 describe('ChildActivity', () => {
@@ -8,6 +10,15 @@ describe('ChildActivity', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ChildActivity],
+      providers: [
+        {
+          provide: Store,
+          useValue: {
+            selectSignal: () => signal(null),
+            dispatch: () => {},
+          },
+        },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ChildActivity);

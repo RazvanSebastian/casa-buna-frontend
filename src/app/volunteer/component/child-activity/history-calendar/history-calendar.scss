@@ -1,0 +1,53 @@
+.calendar-table {
+  width: 100%;
+  min-width: 840px;
+  max-width: 1050px;
+  table-layout: fixed;
+}
+
+.calendar-table-wrapper {
+  overflow-x: auto;
+}
+
+.calendar-table .mat-mdc-header-cell {
+  text-align: center;
+  font-weight: 600;
+}
+
+.calendar-table .mat-mdc-cell {
+  height: 1px;
+  padding: 0.25rem;
+  vertical-align: top;
+  border: 0;
+}
+
+.calendar-day {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow: auto;
+  padding: 0.35rem;
+  border: 2px solid var(--bs-border-color);
+  border-radius: 0.25rem;
+  background-color: var(--bs-body-bg);
+}
+
+.calendar-date {
+  font-weight: 600;
+}
+
+.calendar-outside-month {
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-secondary-color);
+}
+
+.calendar-activity {
+  flex: 0 0 auto;
+  overflow-wrap: anywhere;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  background-color: var(--bs-primary-bg-subtle);
+}
