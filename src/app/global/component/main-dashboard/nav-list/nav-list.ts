@@ -72,9 +72,23 @@ export class NavList {
           route: ['teams'],
           icon: 'groups',
           isVisible: true,
-        }
-      ]
-    }
+        },
+      ],
+    },
+    {
+      name: 'Voluntar',
+      route: ['volunteer'],
+      icon: 'volunteer_activism',
+      isVisible: this.isVisible([RoleName.ROLE_VOLUNTEER]),
+      children: [
+        {
+          name: 'Activitati copii',
+          route: ['child-activities'],
+          icon: 'event_available',
+          isVisible: true,
+        },
+      ],
+    },
   ];
 
   protected readonly visibleNavList = this.prepareNavListItems(this.NAV_LIST_TEMPLATE);
