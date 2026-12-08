@@ -1,6 +1,9 @@
 import { DatePipe } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
+import { ActivityTypeResponse } from '../../../../global/model/volunteer-activitiy-tpe.model';
 import {
   ChildActivityHistoryResponse,
   ChildActivityResponse,
@@ -15,7 +18,7 @@ interface CalendarDay {
 }
 
 @Component({
-  imports: [DatePipe, MatTableModule],
+  imports: [DatePipe, MatButtonModule, MatIconModule, MatTableModule],
   selector: 'app-history-calendar',
   styleUrl: './history-calendar.scss',
   templateUrl: './history-calendar.html',
@@ -24,6 +27,9 @@ export class HistoryCalendar {
   readonly history = input.required<ChildActivityHistoryResponse>();
   readonly month = input.required<number>();
   readonly year = input.required<number>();
+  readonly availableActivities = input.required<ActivityTypeResponse[] | null>();
+  protected readonly createActivity = output<Date>();
+  protected readonly cancelActivity = output<number>();
 
   protected readonly weekdays = [
     { key: 'monday', label: 'Luni', index: 0 },

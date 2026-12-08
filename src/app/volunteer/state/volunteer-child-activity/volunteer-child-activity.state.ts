@@ -4,6 +4,7 @@ import { VolunteerChildActivityStateModel } from './volunteer-child-activity.mod
 import { VolunteerChildActivityActions } from './volunteer-child-activity.action';
 import { VolunteerChildActivityService } from '../../api/volunteer-child-activity.service';
 import { tap } from 'rxjs';
+import { ToastNotifier } from '../../../global/toast-notifier/toast-notififer';
 
 const defaults: VolunteerChildActivityStateModel = {
   assignedChildren: null,
@@ -20,6 +21,7 @@ const defaults: VolunteerChildActivityStateModel = {
 @Injectable()
 export class VolunteerChildActivityState {
   private readonly volunteerChildActivityService = inject(VolunteerChildActivityService);
+  private readonly toastNotifier = inject(ToastNotifier);
 
   static assignedChildren = createSelector(
     [VolunteerChildActivityState],
@@ -64,19 +66,30 @@ export class VolunteerChildActivityState {
     { getState, patchState }: StateContext<VolunteerChildActivityStateModel>,
     action: VolunteerChildActivityActions.CreateChildActivity,
   ) {
-    const year = getState().selectedYear as number;
-    const month = getState().selectedMonth as number;
-    const currentDay = new Date().getDate();
-    const createdAt = new Date(year, month - 1, currentDay);
+    const completedAt = new Date(action.activity.completedAt);
+    // Keep the selected calendar date stable when JSON serializes the Date to UTC.
+    completedAt.setHours(12, 0, 0, 0);
 
-    const newActivity = { ...action.activity, completedAt: createdAt };
-
-    return this.volunteerChildActivityService.create(newActivity).pipe(
+    return this.volunteerChildActivityService.create({ ...action.activity, completedAt }).pipe(
       tap(({ activity, totalAccumulatedPoints }) => {
+        this.toastNotifier.success('Activitatea a fost adaugata cu succes.');
+
+        const state = getState();
+        const completedAt = new Date(activity.completedAt);
+
+        if (
+          !state.childActivityHistory ||
+          state.selectedChildId !== activity.childId ||
+          state.selectedMonth !== completedAt.getMonth() + 1 ||
+          state.selectedYear !== completedAt.getFullYear()
+        ) {
+          return;
+        }
+
         patchState({
           childActivityHistory: {
-            ...getState().childActivityHistory,
-            activities: [...(getState().childActivityHistory?.activities || []), activity],
+            ...state.childActivityHistory,
+            activities: [...state.childActivityHistory.activities, activity],
             totalAccumulatedPoints,
           },
         });
@@ -91,14 +104,20 @@ export class VolunteerChildActivityState {
   ) {
     return this.volunteerChildActivityService.cancel(action.activityId).pipe(
       tap(({ totalAccumulatedPoints }) => {
-        const updatedActivities =
-          getState().childActivityHistory?.activities.filter(
-            (activity) => activity.id !== action.activityId,
-          ) ?? [];
+        this.toastNotifier.success('Activitatea a fost anulata.');
+
+        const state = getState();
+        const childActivityHistory = state.childActivityHistory;
+        if (!childActivityHistory?.activities.some((activity) => activity.id === action.activityId)) {
+          return;
+        }
+
         patchState({
           childActivityHistory: {
-            ...getState().childActivityHistory,
-            activities: updatedActivities,
+            ...childActivityHistory,
+            activities: childActivityHistory.activities.filter(
+              (activity) => activity.id !== action.activityId,
+            ),
             totalAccumulatedPoints,
           },
         });

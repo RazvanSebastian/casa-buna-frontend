@@ -1,0 +1,34 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h2 mat-dialog-title>Adauga activitate</h2>
+
+  <mat-dialog-content class="d-flex flex-column gap-3">
+    <p class="mb-0">{{ data.completedAt | date: 'fullDate' }}</p>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Tip activitate</mat-label>
+      <mat-select formControlName="activityTypeId" required>
+        @for (activityType of data.availableActivities; track activityType.id) {
+          <mat-option [value]="activityType.id">
+            {{ activityType.name }} ({{ activityType.pointsPerCompletion }} puncte)
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Note</mat-label>
+      <textarea matInput formControlName="notes" rows="3"></textarea>
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="onCancel()">Anuleaza</button>
+    <button
+      mat-flat-button
+      type="submit"
+      [disabled]="form.invalid || !data.availableActivities.length"
+    >
+      Salveaza
+    </button>
+  </mat-dialog-actions>
+</form>

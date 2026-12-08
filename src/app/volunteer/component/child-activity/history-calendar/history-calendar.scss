@@ -1,7 +1,6 @@
 .calendar-table {
   width: 100%;
   min-width: 840px;
-  max-width: 1050px;
   table-layout: fixed;
 }
 
@@ -15,7 +14,6 @@
 }
 
 .calendar-table .mat-mdc-cell {
-  height: 1px;
   padding: 0.25rem;
   vertical-align: top;
   border: 0;
@@ -28,7 +26,6 @@
   aspect-ratio: 1;
   flex-direction: column;
   gap: 0.25rem;
-  overflow: auto;
   padding: 0.35rem;
   border: 2px solid var(--bs-border-color);
   border-radius: 0.25rem;
@@ -37,6 +34,12 @@
 
 .calendar-date {
   font-weight: 600;
+}
+
+.calendar-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .calendar-outside-month {
@@ -50,4 +53,11 @@
   padding: 0.25rem;
   border-radius: 0.25rem;
   background-color: var(--bs-primary-bg-subtle);
+}
+
+.calendar-activity-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.25rem;
 }

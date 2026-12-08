@@ -7,6 +7,13 @@
   />
 
   @if (childActivityHistory(); as history) {
-    <app-history-calendar [history]="history" [month]="selectedMonth" [year]="selectedYear" />
+    <app-history-calendar
+      [history]="history"
+      [month]="selectedMonth"
+      [year]="selectedYear"
+      [availableActivities]="availableActivities()"
+      (createActivity)="onCreateActivity($event)"
+      (cancelActivity)="onCancelActivity($event)"
+    />
   }
 </div>

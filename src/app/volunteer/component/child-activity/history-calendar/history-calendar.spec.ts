@@ -12,6 +12,11 @@ describe('HistoryCalendar', () => {
 
     fixture = TestBed.createComponent(HistoryCalendar);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('history', { activities: [], totalAccumulatedPoints: 0 });
+    fixture.componentRef.setInput('month', 1);
+    fixture.componentRef.setInput('year', 2025);
+    fixture.componentRef.setInput('availableActivities', []);
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 

@@ -22,10 +22,32 @@
               [class.calendar-outside-month]="!day.isInSelectedMonth"
               [attr.aria-label]="day.date | date: 'fullDate'"
             >
-              <div class="calendar-date">{{ day.dayNumber }}</div>
+              <div class="calendar-date-row">
+                <span class="calendar-date">{{ day.dayNumber }}</span>
+                @if (day.isInSelectedMonth && availableActivities()?.length) {
+                  <button
+                    mat-icon-button
+                    type="button"
+                    [attr.aria-label]="'Adauga activitate pentru ' + (day.date | date: 'fullDate')"
+                    (click)="createActivity.emit(day.date)"
+                  >
+                    <mat-icon>add</mat-icon>
+                  </button>
+                }
+              </div>
               @for (activity of day.activities; track activity.id) {
                 <div class="calendar-activity">
-                  <strong>{{ activity.activityTypeName }}</strong>
+                  <div class="calendar-activity-header">
+                    <strong>{{ activity.activityTypeName }}</strong>
+                    <button
+                      mat-icon-button
+                      type="button"
+                      [attr.aria-label]="'Anuleaza activitatea ' + activity.activityTypeName"
+                      (click)="cancelActivity.emit(activity.id)"
+                    >
+                      <mat-icon>close</mat-icon>
+                    </button>
+                  </div>
                   @if (activity.notes) {
                     <span class="d-block">{{ activity.notes }}</span>
                   }

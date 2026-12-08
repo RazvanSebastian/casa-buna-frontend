@@ -1,6 +1,5 @@
 export interface CreateVolunteerChildActivity {
   childId: number;
-  teamId: number;
   activityTypeId: number;
   completedAt: Date;
   notes: string;
@@ -12,7 +11,6 @@ export interface ChildActivityResponse {
   volunteerId: number;
   activityTypeId: number;
   activityTypeName: string;
-  teamId: number;
   completedAt: string;
   notes: string;
   createdAt: string;

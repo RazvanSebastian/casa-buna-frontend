@@ -12,6 +12,8 @@ describe('HistoryCalendarFilters', () => {
 
     fixture = TestBed.createComponent(HistoryCalendarFilters);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('assignedChildren', []);
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 

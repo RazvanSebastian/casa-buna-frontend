@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Store } from '@ngxs/store';
+import { of } from 'rxjs';
 import { ChildActivity } from './child-activity';
 
 describe('ChildActivity', () => {
@@ -17,6 +19,10 @@ describe('ChildActivity', () => {
             selectSignal: () => signal(null),
             dispatch: () => {},
           },
+        },
+        {
+          provide: MatDialog,
+          useValue: { open: () => ({ afterClosed: () => of(undefined) }) },
         },
       ],
     }).compileComponents();
