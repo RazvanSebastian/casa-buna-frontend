@@ -12,7 +12,7 @@ import {
   providedIn: 'root',
 })
 export class VolunteerChildActivityService {
-  private readonly baseUrl = '/api/volunteer/child-activities';
+  private readonly baseUrl = '/api/volunteer/child-activity';
   private readonly http = inject(HttpClient);
 
   getAssignedChildren() {
@@ -29,7 +29,7 @@ export class VolunteerChildActivityService {
     return this.http.get<ChildActivityHistoryResponse>(`${this.baseUrl}/history`, { params });
   }
 
-  cancel(activityId: number) {
-    return this.http.delete<ChildActivityCancelResponse>(`${this.baseUrl}/${activityId}`);
+  cancel(activityId: number, childId: number) {;
+    return this.http.delete<ChildActivityCancelResponse>(`${this.baseUrl}/${activityId}/child/${childId}`);
   }
 }

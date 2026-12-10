@@ -26,6 +26,6 @@ export namespace VolunteerChildActivityActions {
   export class CancelChildActivity {
     static readonly type = `${namespace} Cancel Child Activity`;
 
-    constructor(public activityId: number) {}
+    constructor(public activityId: number, public childId: number) {}
   }
 }

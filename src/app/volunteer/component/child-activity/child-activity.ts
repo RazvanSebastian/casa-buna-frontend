@@ -92,6 +92,6 @@ export class ChildActivity implements OnInit {
   }
 
   protected onCancelActivity(activityId: number): void {
-    this.store.dispatch(new VolunteerChildActivityActions.CancelChildActivity(activityId));
+    this.store.dispatch(new VolunteerChildActivityActions.CancelChildActivity(activityId, this.selectedChildId as number));
   }
 }

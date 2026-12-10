@@ -102,7 +102,7 @@ export class VolunteerChildActivityState {
     { getState, patchState }: StateContext<VolunteerChildActivityStateModel>,
     action: VolunteerChildActivityActions.CancelChildActivity,
   ) {
-    return this.volunteerChildActivityService.cancel(action.activityId).pipe(
+    return this.volunteerChildActivityService.cancel(action.activityId, action.childId).pipe(
       tap(({ totalAccumulatedPoints }) => {
         this.toastNotifier.success('Activitatea a fost anulata.');
 
